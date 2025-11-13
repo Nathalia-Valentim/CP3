@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Estatísticas</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f9fafb;
+    margin: 30px;
+}
+h1 {
+    text-align: center;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    background: #fff;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+}
+th {
+    background: #4973aaff;
+    color: #fff;
+}
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #4973aaff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<h1>Estatísticas</h1>
+<p><b>Código:</b> {{ url.code }}</p>
+<p><b>Destino:</b> {{ url.destination }}</p>
+<p><b>Total de acessos:</b> {{ total }}</p>
+
+<table>
+<tr><th>IP</th><th>Data</th></tr>
+{% for log in logs %}
+<tr>
+  <td>{{ log.ip }}</td>
+  <td>{{ log.accessed_at }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/admin">Voltar</a>
+
+</body>
+</html>

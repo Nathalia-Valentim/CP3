@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Lista de URLs</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f9fafb;
+    margin: 30px;
+}
+h1 {
+    text-align: center;
+}
+a {
+    color: #48648aff;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-top: 20px;
+    background: #fff;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    text-align: left;
+}
+th {
+    background: #2877b8ff;
+    color: #fff;
+}
+tr:nth-child(even) {
+    background: #f2f2f2;
+}
+.top-link {
+    display: inline-block;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>Lista de URLs</h1>
+<a class="top-link" href="/admin/create">Criar nova</a>
+
+<table>
+<tr><th>ID</th><th>Código</th><th>Destino</th><th>Ações</th></tr>
+{% for u in urls %}
+<tr>
+  <td>{{ u.id }}</td>
+  <td><a href="/{{ u.code }}" target="_blank">{{ u.code }}</a></td>
+  <td>{{ u.destination }}</td>
+  <td>
+    <a href="/admin/stats/{{ u.id }}">Estatísticas</a> |
+    <a href="/admin/delete/{{ u.id }}">Excluir</a>
+  </td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>

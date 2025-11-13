@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Criar novo encurtamento</title>
+<style>
+  body {
+      font-family: Arial, sans-serif;
+      background: #f9fafb;
+      margin: 30px;
+  }
+  h1 {
+      text-align: center;
+  }
+  form {
+      max-width: 400px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+  }
+  input {
+      width: 100%;
+      padding: 8px 0px 8px 8px;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+  }
+  button {
+      background: #be4747ff;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+  }
+  button:hover {
+      background: #496a9cff;
+  }
+  a {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      color: #356ea3ff;
+      text-decoration: none;
+  }
+  a:hover {
+      text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<h1>Criar novo encurtamento</h1>
+<form method="post">
+  <div>
+    <label>Código curto:</label>
+    <input name="code" placeholder="Ex: fiap123">
+  </div>
+   <div>
+    <label>URL destino:</label>
+    <input name="destination" placeholder="https://www.exemplo.com" size="60">
+  </div>
+  <button type="submit">Salvar</button>
+</form>
+<a href="/admin">Voltar</a>
+
+</body>
+</html>
